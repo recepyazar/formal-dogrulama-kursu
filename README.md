@@ -2,7 +2,7 @@
 
 SystemVerilog assertion'ları (SVA) ve formal verification üzerine, kendi kendine çalışılabilen kısa bir kurs. Hedef, formal ağırlıklı bir teknik mülakata (yaklaşık 60 dakika) hazır olmak: proof depth, vacuity, over-constraint, k-induction ve bug injection konularını hem anlatabilmek hem de bir araçta gösterebilmek.
 
-Her ders küçük bir tasarım, hazır koşular, açıklamalar, alıştırmalar ve çözümlerden oluşur. Kursu takip etmek için bu klasörün dışında bir şeye ihtiyacın yok.
+Her ders küçük bir tasarım, hazır koşular, açıklamalar, alıştırmalar ve çözümlerden oluşur. Kursu takip etmek için bu klasörün dışında bir şeye ihtiyacın yok. Ders 3'teki script'ler için Python 3 gerekir.
 
 ## Kimin için
 
@@ -52,7 +52,7 @@ JasperGold lisanslı bir araçtır ve bu kurs onu kurmaz. Jasper'ın kurulu oldu
 |---|---|---|
 | `01_counter` | assert / assume / cover, BMC derinliği, counterexample, vacuity, over-constraint | hazır |
 | `02_fifo` | k-induction, ispatın takılması, yardımcı invariant'lar, IC3/PDR, FIFO veri bütünlüğü | hazır |
-| `03_bug_injection` | Mutation testing: property'ler enjekte edilen hataları yakalıyor mu? | planlandı |
+| `03_mutation` | Bug injection ve mutation testing, cover'ların rolü, checker'ı spec'ten yazmak, eşdeğer mutantlar ve miter | hazır |
 | `04_interview` | Soru bankası ve örnek cevaplar | planlandı |
 
 ## Bir ders nasıl çalışılır

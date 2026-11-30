@@ -4,3 +4,6 @@ oss/*/*/
 jasper/*/jgproject/
 # Kurs sayfası üreticisi (yerel)
 site/
+# Mutation koşuları ve Python önbelleği
+jasper/*/runs/
+__pycache__/
