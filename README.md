@@ -51,7 +51,7 @@ JasperGold lisanslı bir araçtır ve bu kurs onu kurmaz. Jasper'ın kurulu oldu
 | Ders | Konu | Durum |
 |---|---|---|
 | `01_counter` | assert / assume / cover, BMC derinliği, counterexample, vacuity, over-constraint | hazır |
-| `02_fifo` | k-induction, ispatın induction'da takılması, yardımcı invariant'lar | hazırlanıyor |
+| `02_fifo` | k-induction, ispatın takılması, yardımcı invariant'lar, IC3/PDR, FIFO veri bütünlüğü | hazır |
 | `03_bug_injection` | Mutation testing: property'ler enjekte edilen hataları yakalıyor mu? | planlandı |
 | `04_interview` | Soru bankası ve örnek cevaplar | planlandı |
 

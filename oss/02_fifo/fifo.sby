@@ -1,0 +1,52 @@
+# Tek bir koşu:   sby -f fifo.sby ctrl_noh   (ya da: make ctrl_noh)
+# Hepsi:          sby -f fifo.sby            (ya da: make)
+[tasks]
+ctrl_noh  # kontrol property'leri, k-induction, yardımcı yok      -> takılır
+ctrl      # kontrol property'leri, k-induction, H1 ile             -> ispat
+data_noh  # + veri bütünlüğü, k-induction, sadece H1               -> takılır
+data      # + veri bütünlüğü, k-induction, H1 + H2 + H3            -> ispat
+pdr       # + veri bütünlüğü, IC3/PDR motoru, yardımcı yok         -> ispat
+bmc       # + veri bütünlüğü, BMC derinliği 12
+reach     # + veri bütünlüğü, cover'lar
+bug       # hatalı tasarım + veri bütünlüğü, BMC derinliği 12
+
+[options]
+ctrl_noh: mode prove
+ctrl_noh: depth 10
+ctrl:     mode prove
+ctrl:     depth 10
+data_noh: mode prove
+data_noh: depth 10
+data:     mode prove
+data:     depth 10
+pdr:      mode prove
+bmc:      mode bmc
+bmc:      depth 12
+reach:    mode cover
+reach:    depth 12
+bug:      mode bmc
+bug:      depth 12
+
+[engines]
+ctrl_noh: smtbmc yices
+ctrl:     smtbmc yices
+data_noh: smtbmc yices
+data:     smtbmc yices
+pdr:      abc pdr
+bmc:      smtbmc yices
+reach:    smtbmc yices
+bug:      smtbmc yices
+
+[script]
+ctrl_noh: read -formal -sv fifo.sv
+ctrl:     read -formal -sv -DHELPER_CTRL fifo.sv
+data_noh: read -formal -sv -DDATA -DHELPER_CTRL fifo.sv
+data:     read -formal -sv -DDATA -DHELPER_CTRL -DHELPER_DATA fifo.sv
+pdr:      read -formal -sv -DDATA fifo.sv
+bmc:      read -formal -sv -DDATA fifo.sv
+reach:    read -formal -sv -DDATA fifo.sv
+bug:      read -formal -sv -DDATA -DBUG fifo.sv
+prep -top fifo
+
+[files]
+fifo.sv

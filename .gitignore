@@ -1,5 +1,6 @@
-oss/*/counter_*/
-oss/*/*_*/status
-oss/*/counter/
+# SymbiYosys koşu klasörleri (her derste make ile yeniden oluşur)
+oss/*/*/
+# JasperGold proje klasörleri
 jasper/*/jgproject/
+# Kurs sayfası üreticisi (yerel)
 site/
