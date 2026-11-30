@@ -1,0 +1,38 @@
+# Tek bir koşu:   sby -f counter.sby deep   (ya da: make deep)
+# Hepsi:          sby -f counter.sby        (ya da: make)
+[tasks]
+shallow   # hatalı tasarım, BMC derinliği 5
+deep      # hatalı tasarım, BMC derinliği 20
+proof     # düzeltilmiş tasarım, sınırsız ispat (k-induction)
+reach     # düzeltilmiş tasarım, cover'lara ulaşılabiliyor mu?
+oc_bmc    # hatalı tasarım + aşırı kısıtlanmış ortam, BMC derinliği 20
+oc_cov    # aynı ortam, cover modu
+
+[options]
+shallow: mode bmc
+shallow: depth 5
+deep:    mode bmc
+deep:    depth 20
+proof:   mode prove
+proof:   depth 20
+reach:   mode cover
+reach:   depth 20
+oc_bmc:  mode bmc
+oc_bmc:  depth 20
+oc_cov:  mode cover
+oc_cov:  depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+shallow: read -formal -sv counter.sv
+deep:    read -formal -sv counter.sv
+proof:   read -formal -sv -DFIX counter.sv
+reach:   read -formal -sv -DFIX counter.sv
+oc_bmc:  read -formal -sv -DOVERC counter.sv
+oc_cov:  read -formal -sv -DOVERC counter.sv
+prep -top counter
+
+[files]
+counter.sv
