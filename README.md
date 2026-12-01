@@ -53,7 +53,7 @@ JasperGold lisanslı bir araçtır ve bu kurs onu kurmaz. Jasper'ın kurulu oldu
 | `01_counter` | assert / assume / cover, BMC derinliği, counterexample, vacuity, over-constraint | hazır |
 | `02_fifo` | k-induction, ispatın takılması, yardımcı invariant'lar, IC3/PDR, FIFO veri bütünlüğü | hazır |
 | `03_mutation` | Bug injection ve mutation testing, cover'ların rolü, checker'ı spec'ten yazmak, eşdeğer mutantlar ve miter | hazır |
-| `04_interview` | Soru bankası ve örnek cevaplar | planlandı |
+| `mulakat` | Mülakat soru bankası: 32 soru ve örnek cevap, 14 SVA yazma sorusu, 60 dakikalık prova planı | hazır |
 
 ## Bir ders nasıl çalışılır
 
@@ -100,4 +100,5 @@ README.md                 bu dosya
 tools/                    kurulum script'i
 oss/<ders>/               SymbiYosys kolu: tasarım, .sby, Makefile, README.md, SOLUTIONS.md
 jasper/<ders>/            JasperGold kolu: tasarım, property'ler, .tcl, README.md, SOLUTIONS.md
+mulakat/                  Ders 4: araçtan bağımsız soru bankası ve SVA örnekleri
 ```
